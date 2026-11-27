@@ -1,8 +1,55 @@
 # IT Services Company Web Application
 
-A containerized company website with a services catalogue, contact form and protected admin API.
+**Automated Cloud Deployment and Documentation:** a containerized IT services website with a services catalogue, contact form and protected admin API, prepared for deployment on Render with Docker.
 
 **Live URL:** `ADD-YOUR-RENDER-URL-HERE`
+
+## Contents
+- [Output](#output)
+- [Features](#features)
+- [Requirements coverage](#requirements-coverage)
+- [Tech stack](#tech-stack)
+- [Architecture](#architecture)
+- [Run locally](#run-locally)
+- [Deploy to Render](#deploy-to-render)
+- [Verification results](#verification-results)
+
+## Output
+Screenshots taken from a local run of the application.
+
+### Desktop view
+![Desktop view of the IT services website](docs/desktop.png)
+
+### Mobile view
+<img src="docs/mobile.png" alt="Mobile view of the IT services website" width="320">
+
+### Local check output
+Output of `node scripts/verify-live.js` against a local server:
+```text
+PASS  /  status=200  time=40ms
+PASS  /health  status=200  time=6ms
+PASS  /api/info  status=200  time=4ms
+PASS  /api/services  status=200  time=2ms
+PASS  /api/messages  status=401  time=3ms
+```
+Automated tests (`npm test`): 6 passed, 0 failed.
+
+## Features
+- Responsive single-page website (desktop and mobile)
+- Six IT services loaded from the API
+- Contact form with server-side validation and rate limiting
+- Admin API protected by a secret token
+- Health check endpoint
+- Security headers and a non-root Docker user
+- CI pipeline: tests, image build and container smoke test
+
+## Requirements coverage
+| Requirement | Implementation |
+|---|---|
+| Deploy Docker container to a free-tier cloud | `Dockerfile` and `render.yaml` (Render free plan) |
+| Environment variables without hardcoded secrets | `.env` locally (git-ignored), Render environment in production |
+| Verify live URL and responsiveness | `scripts/verify-live.js` and `/health` |
+| Document architecture and deployment | This README |
 
 ## Tech stack
 Node.js 22 (no external dependencies), HTML/CSS/JavaScript, Docker, Render, GitHub, GitHub Actions.
@@ -50,8 +97,10 @@ Secrets are never committed. `.env` is listed in `.gitignore` and `.dockerignore
 
 ## Run locally
 ```bash
+git clone https://github.com/YOUR-USERNAME/it-services-app.git
+cd it-services-app
 cp .env.example .env      # then fill in ADMIN_TOKEN
-npm test
+npm test                  # needs Node.js 22
 docker build -t it-services-app .
 docker run --rm -p 3000:3000 --env-file .env it-services-app
 ```
@@ -78,11 +127,13 @@ curl -H "Authorization: Bearer YOUR_TOKEN" https://YOUR-APP.onrender.com/api/mes
 ## Verification results
 | Check | Result |
 |---|---|
+| Automated tests (local) | 6 passed |
+| Endpoint checks (local) | 5 passed |
+| Desktop and mobile layout (local) | No horizontal overflow, form submits |
+| Docker image build | _add result_ |
 | CI pipeline | _add result_ |
 | Live health check | _add result_ |
-| First request response time | _add result_ |
-| Warm response time | _add result_ |
-| Mobile and desktop layout | _add screenshots in `docs/`_ |
+| Live response time, first and warm request | _add result_ |
 
 ## Troubleshooting
 | Problem | Check |
