@@ -1,0 +1,12 @@
+{
+  "name": "it-services-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IT Services company web app deployed with Docker on Render",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=22" }
+}

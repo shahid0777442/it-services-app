@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: it-services-app
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: COMPANY_NAME
+        value: NexaCore IT Services
+      - key: CONTACT_EMAIL
+        sync: false # entered in the Render dashboard
+      - key: ADMIN_TOKEN
+        generateValue: true # Render creates a random secret

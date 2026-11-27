@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IT Services</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="wrap">
+    <strong data-company>IT Services</strong>
+    <nav><a href="#services">Services</a><a href="#about">How we work</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <section class="hero">
+    <div class="wrap">
+      <h1>Reliable IT for growing businesses</h1>
+      <p>We build, secure and support the technology your team depends on every day.</p>
+      <a class="button" href="#contact">Request a consultation</a>
+    </div>
+  </section>
+
+  <main class="wrap">
+    <section id="services">
+      <h2>Our services</h2>
+      <div class="grid" id="service-list"><p>Loading services...</p></div>
+    </section>
+
+    <section id="about">
+      <h2>How we work</h2>
+      <ol>
+        <li><b>Assess:</b> we learn your setup and problems.</li>
+        <li><b>Plan:</b> you get a clear scope, timeline and cost.</li>
+        <li><b>Deliver:</b> we build, test and hand over with documentation.</li>
+        <li><b>Support:</b> we monitor and maintain it.</li>
+      </ol>
+    </section>
+
+    <section id="contact">
+      <h2>Contact us</h2>
+      <p>Email: <a id="email" href="mailto:info@example.com">info@example.com</a></p>
+      <form id="contact-form">
+        <label>Name <input name="name" required maxlength="80" autocomplete="name"></label>
+        <label>Email <input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+        <label>Message <textarea name="message" rows="5" required maxlength="2000"></textarea></label>
+        <button class="button" type="submit">Send message</button>
+        <p id="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="wrap">&copy; <span id="year"></span> <span data-company>IT Services</span></footer>
+  <script src="/app.js"></script>
+</body>
+</html>
